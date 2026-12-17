@@ -360,6 +360,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
   .jl,.jl-a,.jl-b{position:static;margin:0 0 14px;text-align:center;font-size:.9rem;white-space:nowrap}
   .journey ol{grid-column:1/-1;grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:16px 22px;justify-items:center}
   .cell{width:min(100%,158px)}
+  .journey .reveal{transition-delay:0s}
   .cell::after{left:50%;top:0;margin:0;width:3px;height:calc(100% + 18px)}
   .cell small{position:relative;z-index:1;background:var(--tint);margin-top:6px;padding:2px 0}
   .hot .hx{transform:none}.hot small{margin-top:6px}
@@ -462,7 +463,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
 
 <section id="approach" class="sec-tint" aria-labelledby="approach-h">
   <div class="wrap">
-    <div class="duo-head">
+    <div class="duo-head reveal">
       <h2 id="approach-h">Five steps become one infusion</h2>
       <div>
         <p>Standard <i>ex vivo</i> TCR-T collects a patient&rsquo;s own T cells, engineers them at a central site over three to four weeks, and returns them after chemotherapy. About 30 to 50% of patients who undergo apheresis never reach infusion.<sup class="fn"><a href="#fn-1">1</a></sup></p>
@@ -473,16 +474,16 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
       <p class="jl jl-a">Standard <i>ex vivo</i> TCR-T</p>
       <p class="jl jl-b"><i>In vivo</i> TCR-T</p>
       <ol>
-        <li><div class="cell old"><span class="hx">Screening, HLA typing</span></div><div class="cell new keep"><span class="hx">Screening, HLA typing</span></div></li>
-        <li><div class="cell old"><span class="hx">Leuka&shy;pheresis</span><small>Multi-hour session</small></div><div class="cell gone"><span class="hx">No leuka&shy;pheresis</span></div></li>
-        <li><div class="cell old"><span class="hx">Central manu&shy;facturing</span><small>3 to 4 weeks</small></div><div class="cell gone"><span class="hx">No patient-specific manu&shy;facturing</span></div></li>
-        <li><div class="cell old"><span class="hx">Bridging therapy</span><small>Chemo or steroids</small></div><div class="cell gone"><span class="hx" aria-hidden="true"></span></div></li>
-        <li><div class="cell old"><span class="hx">Lympho&shy;depletion</span><small>4 days of chemo</small></div><div class="cell gone"><span class="hx">No lympho&shy;depletion</span></div></li>
-        <li><div class="cell old"><span class="hx">Infusion of TCR-T cells</span><small>Inpatient procedure</small></div><div class="cell new hot"><span class="hx">One off-the-shelf infusion</span><small>Potential outpatient procedure</small></div></li>
-        <li><div class="cell old"><span class="hx">Moni&shy;toring</span></div><div class="cell new keep"><span class="hx">Moni&shy;toring</span></div></li>
+        <li><div class="cell old reveal" style="--d:0ms"><span class="hx">Screening, HLA typing</span></div><div class="cell new keep reveal" style="--d:380ms"><span class="hx">Screening, HLA typing</span></div></li>
+        <li><div class="cell old reveal" style="--d:70ms"><span class="hx">Leuka&shy;pheresis</span><small>Multi-hour session</small></div><div class="cell gone reveal" style="--d:450ms"><span class="hx">No leuka&shy;pheresis</span></div></li>
+        <li><div class="cell old reveal" style="--d:140ms"><span class="hx">Central manu&shy;facturing</span><small>3 to 4 weeks</small></div><div class="cell gone reveal" style="--d:520ms"><span class="hx">No patient-specific manu&shy;facturing</span></div></li>
+        <li><div class="cell old reveal" style="--d:210ms"><span class="hx">Bridging therapy</span><small>Chemo or steroids</small></div><div class="cell gone reveal" style="--d:590ms"><span class="hx" aria-hidden="true"></span></div></li>
+        <li><div class="cell old reveal" style="--d:280ms"><span class="hx">Lympho&shy;depletion</span><small>4 days of chemo</small></div><div class="cell gone reveal" style="--d:660ms"><span class="hx">No lympho&shy;depletion</span></div></li>
+        <li><div class="cell old reveal" style="--d:350ms"><span class="hx">Infusion of TCR-T cells</span><small>Inpatient procedure</small></div><div class="cell new hot reveal" style="--d:730ms"><span class="hx">One off-the-shelf infusion</span><small>Potential outpatient procedure</small></div></li>
+        <li><div class="cell old reveal" style="--d:420ms"><span class="hx">Moni&shy;toring</span></div><div class="cell new keep reveal" style="--d:800ms"><span class="hx">Moni&shy;toring</span></div></li>
       </ol>
     </div>
-    <div class="cogs">
+    <div class="cogs reveal">
       <p class="cogs-k">Cost of goods per patient, as shown in TScan&rsquo;s November 2026 presentation<sup class="fn"><a href="#fn-1">1</a></sup></p>
       <p class="cogs-n ol"><span>~$270,000</span><small><i>ex vivo</i></small></p>
       <p class="cogs-n"><span>&lt;$40,000</span><small><i>in vivo</i></small></p>
@@ -492,7 +493,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
 
 <section id="platform" class="split sec-white" aria-labelledby="platform-h">
   <div class="half txt left">
-    <div class="half-in">
+    <div class="half-in reveal">
       <h2 id="platform-h">A lentivirus built to enter only T cells</h2>
       <p>TScan&rsquo;s third-generation vector has two proprietary parts. Dual targeting antibodies steer it to cytotoxic and helper T cells and activate them. A non-targeting fusogen lets it enter T cells exclusively.<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></p>
       <p>It delivers the T cell receptor together with the CD8 co-receptor, which engages helper T cells for a more complete immune response.<sup class="fn"><a href="#fn-1">1</a></sup></p>
@@ -510,7 +511,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
 <section id="path" class="split sec-dark" aria-labelledby="path-h">
   <figure class="half photo leftp"><div class="ph"><img src="img/lab-computer.webp" width="1226" height="817" loading="lazy" alt="TScan scientist in a white coat and blue gloves reviewing a results table on a lab monitor"></div><figcaption>TScan laboratory, tscan.com</figcaption></figure>
   <div class="half txt rightt">
-    <div class="half-in">
+    <div class="half-in reveal">
       <h2 id="path-h">FDA feedback sets the route to the clinic</h2>
       <p>On November 30, 2026, TScan announced a positive outcome from its pre-IND meeting with the FDA. The feedback brought alignment on non-clinical study designs, manufacturing criteria and Phase 1 design for the PRAME-directed TCR-T, and TScan now plans to advance its PRAME and MAGE-A4 candidates simultaneously.<sup class="fn"><a href="#fn-2">2</a></sup></p>
       <ol class="miles">
@@ -526,7 +527,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
 
 <section id="pipeline" class="sec-white" aria-labelledby="pipeline-h">
   <div class="wrap">
-    <div class="duo-head">
+    <div class="duo-head reveal">
       <h2 id="pipeline-h">Two targets, five <i>in vivo</i> candidates</h2>
       <div>
         <p>Solid tumors are expected to cause 550,000 deaths in the U.S. in 2026. PRAME and MAGE-A4 are cancer-specific antigens found inside the cells of many of them.<sup class="fn"><a href="#fn-1">1</a></sup></p>
@@ -535,7 +536,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
     </div>
     <div class="pipe data-viz">
       <div class="pipe-head" aria-hidden="true"><span></span><span class="stages"><span>Discovery</span><span>IND-enabling</span><span>Phase 1</span></span></div>
-      <div class="tgt">
+      <div class="tgt reveal">
         <div class="tgt-k">
           <h3>PRAME</h3>
           <p>Tumors at or above TScan&rsquo;s expression cutoff<sup class="fn"><a href="#fn-1">1</a></sup></p>
@@ -546,7 +547,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
           <li><span class="bar" style="--w:34%">TSC-303-A24</span><em class="d">Discovery</em></li>
         </ul>
       </div>
-      <div class="tgt">
+      <div class="tgt reveal">
         <div class="tgt-k">
           <h3>MAGE-A4</h3>
           <p>Tumors at or above TScan&rsquo;s expression cutoff<sup class="fn"><a href="#fn-1">1</a></sup></p>
@@ -559,7 +560,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
         </ul>
       </div>
     </div>
-    <div class="multi">
+    <div class="multi reveal">
       <h3>Then both targets in one patient</h3>
       <p>Many solid tumors are mixed: not every cell carries the same antigen. TScan plans to begin with single candidates and later combine PRAME and MAGE-A4 as a multiplexed, off-the-shelf therapy. In squamous non-small cell lung cancer, 38% of tumors are at or above the cutoff for both.<sup class="fn"><a href="#fn-1">1</a></sup></p>
     </div>
@@ -570,7 +571,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
   <div class="split">
     <figure class="half photo leftp"><div class="ph"><img src="img/lab-cryo.webp" width="706" height="817" loading="lazy" alt="TScan technician in a face shield and cryogenic gloves opening a vapor-filled liquid nitrogen tank"></div><figcaption>Cell storage at TScan, tscan.com</figcaption></figure>
     <div class="half field">
-      <div class="half-in">
+      <div class="half-in reveal">
         <h2 id="experience-h">Clinical experience behind the program</h2>
         <p class="huge"><span>14 of 14</span></p>
         <p>patients in Cohort C of the Phase 1 ALLOHA trial of TSC-101 had complete donor chimerism at their last assessment, meaning their blood cells came from the transplant donor. Two had relapsed and reached it after further intervention. Data cut October 30, 2026; presented at ASH in December.<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></p>
@@ -578,17 +579,17 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
     </div>
   </div>
   <div class="wrap trio">
-    <div>
+    <div class="reveal" style="--d:0ms">
       <h3>Blood cancers: TSC-101</h3>
       <p>Among patients with residual disease before transplant, 9 of 12 (75%) were alive and relapse-free at six months, compared with 5 of 10 (50%) in the control arm. Cytokine release syndrome was grade 1 to 2 and seen in 2 of 14 patients; none developed ICANS.<sup class="fn"><a href="#fn-3">3</a></sup></p>
       <p>The program is on hold while TScan explores strategic partnerships.<sup class="fn"><a href="#fn-3">3</a></sup> Patients continue to be followed, with updated data planned for the first half of 2027.<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></p>
     </div>
-    <div>
+    <div class="reveal" style="--d:90ms">
       <h3>Solid tumors: PLEXI-T</h3>
       <p>TScan&rsquo;s <i>in vivo</i> candidates rebuild the two most active TCRs from this <i>ex vivo</i> Phase 1 study.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></p>
       <p>Six patients received at least 6 billion cells of a single TCR-T over two infusions. One, treated with the PRAME TCR, had a confirmed partial response; three had stable disease and two had progressive disease. No dose-limiting toxicities were observed at dose level 3 or higher.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></p>
     </div>
-    <div>
+    <div class="reveal" style="--d:180ms">
       <h3>Discovery engine</h3>
       <p>TScan has discovered and validated 25 novel targets, 15 in cancer and 10 in autoimmune disease, and developed TCR-Ts for four HLA types.<sup class="fn"><a href="#fn-1">1</a></sup></p>
       <p>In autoimmunity, the work identified targets of disease-causing T cells in HLA-B*27-associated disorders, including ankylosing spondylitis. TScan is evaluating partnerships for this program.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
@@ -598,7 +599,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
 
 <section id="leadership" class="sec-white" aria-labelledby="leadership-h">
   <div class="wrap">
-    <div class="duo-head">
+    <div class="duo-head reveal">
       <h2 id="leadership-h">The team taking it to the clinic</h2>
       <div>
         <p>Gavin MacBeath joined in December 2018, the year TScan was founded, and became chief executive in May 2023 after serving as Chief Scientific and Operating Officer. MacBeath earlier co-founded Merrimack Pharmaceuticals.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup></p>
@@ -606,19 +607,19 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
       </div>
     </div>
     <ul class="people">
-      <li><img src="img/macbeath.webp" width="376" height="400" loading="lazy" alt="Gavin MacBeath"><b>Gavin MacBeath, Ph.D.</b><span>Chief Executive Officer</span></li>
-      <li><img src="img/zdraveski.webp" width="376" height="400" loading="lazy" alt="Zoran Zdraveski"><b>Zoran Zdraveski, J.D., Ph.D.</b><span>Chief Legal and Strategy Officer and Secretary</span></li>
-      <li><img src="img/murray.webp" width="376" height="400" loading="lazy" alt="Jim Murray"><b>Jim Murray</b><span>Chief Development Operations Officer</span></li>
-      <li><img src="img/hargraves.webp" width="376" height="400" loading="lazy" alt="Ann Hargraves"><b>Ann Hargraves</b><span>Chief Human Resources Officer</span></li>
-      <li><img src="img/chattopadhyay.webp" width="376" height="400" loading="lazy" alt="Shrikanta Chattopadhyay"><b>Shrikanta Chattopadhyay, M.D.</b><span>SVP, Head of Translational Medicine</span></li>
-      <li><img src="img/gurer.webp" width="376" height="400" loading="lazy" alt="Cagan Gurer"><b>Cagan Gurer, Ph.D.</b><span>SVP, Discovery</span></li>
+      <li class="reveal" style="--d:0ms"><img src="img/macbeath.webp" width="376" height="400" loading="lazy" alt="Gavin MacBeath"><b>Gavin MacBeath, Ph.D.</b><span>Chief Executive Officer</span></li>
+      <li class="reveal" style="--d:60ms"><img src="img/zdraveski.webp" width="376" height="400" loading="lazy" alt="Zoran Zdraveski"><b>Zoran Zdraveski, J.D., Ph.D.</b><span>Chief Legal and Strategy Officer and Secretary</span></li>
+      <li class="reveal" style="--d:120ms"><img src="img/murray.webp" width="376" height="400" loading="lazy" alt="Jim Murray"><b>Jim Murray</b><span>Chief Development Operations Officer</span></li>
+      <li class="reveal" style="--d:180ms"><img src="img/hargraves.webp" width="376" height="400" loading="lazy" alt="Ann Hargraves"><b>Ann Hargraves</b><span>Chief Human Resources Officer</span></li>
+      <li class="reveal" style="--d:240ms"><img src="img/chattopadhyay.webp" width="376" height="400" loading="lazy" alt="Shrikanta Chattopadhyay"><b>Shrikanta Chattopadhyay, M.D.</b><span>SVP, Head of Translational Medicine</span></li>
+      <li class="reveal" style="--d:300ms"><img src="img/gurer.webp" width="376" height="400" loading="lazy" alt="Cagan Gurer"><b>Cagan Gurer, Ph.D.</b><span>SVP, Discovery</span></li>
     </ul>
   </div>
 </section>
 
 <section id="investors" class="split inv sec-tint" aria-labelledby="investors-h">
   <div class="half txt left">
-    <div class="half-in">
+    <div class="half-in reveal">
       <h2 id="investors-h">News and results</h2>
       <ul class="news">
         <li><time datetime="2026-12-14">Dec 14, 2026</time><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-announces-updated-data-cohort-c-allohatm?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Updated Data from Cohort C of the ALLOHA Phase 1 Heme Trial at the 68th ASH Annual Meeting</a></li>
@@ -636,7 +637,7 @@ footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
     </div>
   </div>
   <div class="half indigo">
-    <div class="half-in">
+    <div class="half-in reveal" style="--d:90ms">
       <p class="tick">Follow TCRX on Nasdaq</p>
       <ul class="acts">
         <li><a href="https://ir.tscan.com/static-files/1d066354-1ed3-4f4f-b97b-28806d9da9f5?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>View Investor Presentation</b><span>December 2026, PDF</span></a></li>
