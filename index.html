@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>TScan Therapeutics, Inc. (Nasdaq: TCRX) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the TScan Therapeutics (Nasdaq: TCRX) investor relations page. Not affiliated with TScan Therapeutics, Inc.; the official IR site is https://ir.tscan.com/.">
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..900;1,400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#DC4E9B,#393582" --strategy full-palette  (full-palette)
+     accent   #dc4e9b oklch(0.638 0.192 350.4)
+     deep     #393582 oklch(0.379 0.126 280.9)
+     measured: white on --accent-ink 7.95:1, --accent-ink on --paper 7.72:1, --text-mid on --tint 5.64:1 */
+  --H: 350.4; --Hn: 280.9;
+  --accent:        oklch(0.638 0.192 350.4); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.638 0.192 350.4 / 0.14);
+  --accent-lt:     oklch(0.86 0.089 350.4); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.191 350.4); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.166 350.4); /* hover */
+  --ink:           oklch(0.26 0.030 280.9); /* headings */
+  --deep:          oklch(0.379 0.126 280.9); /* permanently dark band; real */
+  --deep-2:        oklch(0.309 0.100 280.9); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 280.9);
+  --card:          oklch(0.996 0.001 280.9);
+  --tint:          oklch(0.965 0.020 350.4); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 350.4); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.030 280.9);
+  --text-mid:      oklch(0.49 0.030 280.9);
+  --line:          oklch(0.30 0.010 280.9 / 0.13);
+  --line-d:        oklch(0.98 0.011 350.4 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.166 350.4 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.011 350.4 / 0.05);
+  --serif:         'Figtree', system-ui, sans-serif;
+  --sans:          'Figtree', system-ui, sans-serif;
+  --mono:          'DM Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:331px){.nav-tick{display:none}}
+/* mc:layer */
+:root{--wrap:1180px;--paper:#f8fdff;--tint:oklch(0.955 0.020 281);--tint-2:oklch(0.89 0.035 281);--out:oklch(0.379 0.126 280.9)}
+body{font-size:17px;line-height:1.62}
+h1,h2,h3{letter-spacing:-.025em;font-weight:800;color:var(--out);text-wrap:balance}
+h2{font-size:clamp(2rem,4.3vw,3.35rem);line-height:1.04}
+h3{font-size:1.22rem;letter-spacing:-.01em;line-height:1.25}
+h1 i,h2 i{font-style:italic}
+p+p{margin-top:.9em}
+sup.fn{font-family:var(--mono);font-size:.64em;line-height:0;vertical-align:.55em;margin-left:-1px;white-space:nowrap}
+sup.fn a{color:inherit;text-decoration:none;padding:6px 3px;border-radius:3px}
+sup.fn a:hover{text-decoration:underline}
+.concept-note{background:var(--deep-2);color:#fff}
+.site-nav{background:var(--paper)}
+.btn{font-size:.92rem;border-radius:9px}
+.btn .arw{font-family:var(--body,Figtree),sans-serif}
+.site-nav .btn .arw{display:none}
+.ol{color:var(--paper);-webkit-text-stroke:3.6px var(--out);paint-order:stroke fill}
+@supports not (-webkit-text-stroke:1px #000){.ol{color:var(--out)}}
+
+/* hero */
+.hero{padding:clamp(30px,4vw,52px) 0 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 48px;align-items:end}
+h1{grid-column:1/-1;font-size:clamp(2.55rem,8.6vw,7rem);line-height:.98;letter-spacing:-.04em;font-weight:800}
+h1 span{display:block}
+h1 .ol{font-weight:800}
+.lead{font-size:clamp(1.05rem,1.45vw,1.22rem);color:var(--text);max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;margin:0;max-width:none}
+.still{margin-top:clamp(26px,3vw,40px)}
+.hexband{position:relative;container-type:size;height:clamp(250px,36vw,620px)}
+.hexband::before,.hexband::after{content:'';position:absolute;top:0;bottom:0;width:34cqh;background:repeating-linear-gradient(to bottom,oklch(0.638 0.192 350.4/.55) 0 1px,transparent 1px 13px)}
+.hexband::before{left:0}.hexband::after{right:0}
+.hexband img,.hexband svg{z-index:1;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;clip-path:polygon(0 50%,28.87cqh 0,calc(100% - 28.87cqh) 0,100% 50%,calc(100% - 28.87cqh) 100%,28.87cqh 100%)}
+.motif-a,.motif-b{transform-box:fill-box;transform-origin:center;animation:motif-lock 5.5s var(--ease) infinite alternate}
+.motif-b{animation-delay:-2.4s}
+@keyframes motif-lock{0%{transform:none;opacity:1}100%{transform:scale(1.13) rotate(10deg);opacity:.62}}
+#hero-motif.paused *{animation-play-state:paused}
+.still figcaption{font-size:.8rem;color:var(--text-mid);padding-top:10px;text-align:center}
+.proofs{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:clamp(26px,3.4vw,44px) 0 clamp(44px,5vw,68px)}
+.proofs li{display:flex;gap:18px;align-items:center;padding-right:26px}
+.proofs b{font-size:clamp(3.4rem,6.4vw,5.6rem);line-height:.9;letter-spacing:-.05em;font-weight:800;color:var(--accent-ink)}
+.proofs span{font-size:1rem;line-height:1.42;max-width:27ch}
+
+/* ragged two-part head */
+.duo-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 64px;align-items:start;margin-bottom:clamp(32px,4.4vw,56px)}
+.duo-head>div{columns:2;column-gap:36px}
+.duo-head p{break-inside:avoid;margin:0 0 .9em}
+
+/* signature: the hexagon chain */
+.journey{position:relative}
+.journey ol{list-style:none;display:grid;grid-auto-flow:column;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto auto;column-gap:10px;row-gap:92px}
+.journey li{display:contents}
+.jl{font-weight:700;font-size:1rem;color:var(--out);margin:0}
+.jl-a{margin-bottom:14px}
+.jl-b{position:absolute;left:0;top:calc(50% - 22px);color:var(--accent-ink)}
+.cell{position:relative;text-align:center}
+.cell small{display:block;font-size:.86rem;line-height:1.3;color:var(--text-mid);margin-top:9px}
+.hx{display:flex;align-items:center;justify-content:center;aspect-ratio:1.1547;padding:0 17%;font-size:.94rem;line-height:1.18;font-weight:700;clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%);position:relative;z-index:1}
+.old .hx{background:var(--out);color:#fff}
+.keep .hx{background:oklch(0.78 0.065 281);color:oklch(0.24 0.08 281)}
+.hot{z-index:2}
+.hot .hx{background:var(--accent-ink);color:#fff;transform:scale(1.34)}
+.hot small{margin-top:34px;color:var(--accent-ink-d);font-weight:600}
+.gone .hx{background:radial-gradient(closest-side,var(--paper) 62%,#f8fdff00 100%),repeating-linear-gradient(to bottom,oklch(0.638 0.192 350.4/.5) 0 1px,var(--paper) 1px 13px);color:var(--text);font-weight:500;font-size:.88rem}
+.cell.gone .hx{background-color:var(--paper)}
+.cell.gone .hx:empty{background:var(--paper) repeating-linear-gradient(to bottom,oklch(0.638 0.192 350.4/.5) 0 1px,var(--paper) 1px 13px)}
+.cell::after{content:'';position:absolute;left:50%;top:0;height:3px;width:calc(100% + 10px);background:var(--out);margin-top:43%}
+.new::after,.gone::after{background:var(--accent)}
+.journey li:last-child .cell::after{display:none}
+@media (min-width:901px){.hot::after{display:none}}
+.cogs{display:grid;grid-template-columns:minmax(0,3.4fr) auto auto;gap:18px 54px;align-items:end;margin-top:clamp(40px,5vw,64px);padding-top:26px;border-top:2px solid var(--out)}
+.cogs-k{font-weight:600;max-width:30ch;margin:0}
+.cogs-n{margin:0;font-size:clamp(2.6rem,6vw,5.2rem);font-weight:800;line-height:.95;letter-spacing:-.045em;color:var(--accent-ink)}
+.cogs-n.ol{color:var(--tint);-webkit-text-stroke:3.6px var(--out);paint-order:stroke fill}
+.cogs-n small{display:block;font-size:1rem;letter-spacing:0;font-weight:600;margin-top:10px;color:var(--text);-webkit-text-stroke:0}
+
+/* splits on the hexagon vertex */
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:clip}
+section.split{padding:0}
+.half{position:relative;min-width:0}
+.half.txt{padding:clamp(52px,6.4vw,92px) 0}
+.half-in{width:min(500px,100% - 44px)}
+.left .half-in{margin-left:max(22px,calc(100% - var(--wrap)/2))}
+.rightt .half-in,.field .half-in,.indigo .half-in{margin-left:clamp(22px,7vw,90px)}
+.half.photo{container-type:size;min-height:min(80vh,620px)}
+.photo .ph{position:absolute;inset:0}
+.right .ph{left:-40px}
+.leftp .ph{right:-40px}
+.ph img{width:100%;height:100%;max-width:none;object-fit:cover}
+.right .ph img{clip-path:polygon(0 50%,28.87cqh 0,100% 0,100% 100%,28.87cqh 100%)}
+.leftp .ph img{clip-path:polygon(0 0,calc(100% - 28.87cqh) 0,100% 50%,calc(100% - 28.87cqh) 100%,0 100%)}
+.ph::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,oklch(0.638 0.192 350.4/.6) 0 1px,transparent 1px 13px)}
+.right .ph::before{left:-34px;clip-path:polygon(0 50%,28.87cqh 0,60% 0,60% 100%,28.87cqh 100%)}
+.leftp .ph::before{right:-34px;clip-path:polygon(40% 0,calc(100% - 28.87cqh) 0,100% 50%,calc(100% - 28.87cqh) 100%,40% 100%)}
+.photo figcaption{position:absolute;bottom:0;background:oklch(0.25 0.08 281);color:#fff;font-size:.76rem;padding:6px 12px}
+.right figcaption{right:0}.leftp figcaption{left:0}
+.txt h2{margin-bottom:22px}
+.txt h3{margin:30px 0 6px}
+.ruled{list-style:none}
+.ruled li{padding:14px 0;border-top:1px solid var(--line)}
+.ruled li:last-child{padding-bottom:0}
+.ruled b{color:var(--out)}
+
+/* FDA path */
+#path{color:oklch(0.95 0.012 281)}
+#path h2{color:#fff}
+.miles{list-style:none;margin:30px 0}
+.miles li{display:grid;grid-template-columns:6.9rem 1fr;gap:18px;align-items:baseline;padding:13px 0;border-top:1px solid oklch(1 0 0/.24)}
+.miles b{font-size:1.5rem;line-height:1.1;letter-spacing:-.03em;font-weight:800;white-space:nowrap;color:#fff}
+.miles .done b{color:var(--accent-lt)}
+#path blockquote p{font-size:1.12rem;line-height:1.5;font-weight:500;color:#fff}
+#path .qby{font-size:.92rem;font-weight:400;color:oklch(0.92 0.02 281);margin-top:10px}
+
+/* pipeline */
+.pipe{border-top:2px solid var(--out)}
+.pipe-head,.tgt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 40px}
+.stages{display:grid;grid-template-columns:34fr 25fr 41fr;font-size:.88rem;font-weight:600;color:var(--text-mid);padding:12px 0}
+.tgt{border-top:1px solid var(--line);padding:26px 0}
+.tgt-k h3{font-size:clamp(1.9rem,3.2vw,2.6rem);letter-spacing:-.035em;line-height:1}
+.tgt-k p{font-size:.9rem;color:var(--text-mid);margin:8px 0 10px}
+.tgt-k ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.95rem}
+.tgt-k b{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;color:var(--accent-ink)}
+.bars{list-style:none;display:grid;gap:10px;align-content:center;background:linear-gradient(to right,transparent 34%,oklch(0.955 0.02 281) 34% 59%,transparent 59%)}
+.bars li{display:flex;align-items:center;gap:16px;min-height:50px}
+.bar{flex:none;width:var(--w);min-width:126px;height:46px;display:flex;align-items:center;padding-left:14px;font-weight:700;font-size:.95rem;color:oklch(0.24 0.08 281);background:oklch(0.80 0.06 281);clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%)}
+.lead-b{background:var(--accent-ink);color:#fff}
+.bars em{font-style:normal;font-size:.95rem;line-height:1.35}
+.bars .lead-b+em{margin-left:calc(13.5% - 14px);font-weight:600;color:var(--accent-ink)}
+@media (min-width:901px){.bars .d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.multi{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 40px;border-top:2px solid var(--out);padding-top:26px}
+.multi h3{font-size:1.5rem;letter-spacing:-.02em}
+
+/* clinical */
+#experience{padding:0 0 clamp(48px,6vw,84px)}
+.field{background-color:var(--accent-ink);color:#fff;display:flex;align-items:center;padding:clamp(48px,6vw,84px) 0}
+.field h2{color:#fff;font-size:clamp(1.6rem,2.7vw,2.1rem)}
+.field .leftp .ph::before{display:none}
+.huge{font-size:clamp(4.2rem,10.6vw,9.4rem);line-height:.92;letter-spacing:-.06em;font-weight:800;margin:26px 0 18px;white-space:nowrap}
+#experience .split{background:var(--accent-ink)}
+#experience .split .photo{z-index:1;height:clamp(580px,52vw,760px);align-self:stretch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;padding-top:clamp(40px,5vw,64px)}
+.trio h3{font-size:1.35rem;margin-bottom:10px}
+
+/* people */
+.people{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.people img{width:100%;height:auto;aspect-ratio:376/400;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 86%,50% 100%,0 86%)}
+.people b{display:block;font-size:.98rem;line-height:1.25;margin-top:12px;color:var(--out)}
+.people span{display:block;font-size:.88rem;line-height:1.35;color:var(--text-mid);margin-top:4px}
+
+/* investors */
+.news{list-style:none}
+.news li{display:grid;grid-template-columns:7.4rem 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.news time{font-size:.9rem;color:var(--text-mid);padding-top:1px}
+.news a{font-weight:600;line-height:1.35;color:var(--out)}
+.news a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.nums{margin-top:8px;border-top:2px solid var(--out)}
+.nums div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.nums dt{font-size:.95rem}.nums dd{font-size:1.3rem;font-weight:800;letter-spacing:-.03em;color:var(--out)}
+.fine{font-size:.88rem;color:var(--text-mid);margin-top:14px}
+.indigo{background-color:var(--deep);color:oklch(0.95 0.012 281);padding:clamp(52px,6.4vw,92px) 0}
+.indigo .half-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.tick{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;color:#fff;margin:0}
+.acts{list-style:none;border-bottom:1px solid oklch(1 0 0/.26)}
+.acts a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:74px;padding:12px 0;border-top:1px solid oklch(1 0 0/.26);transition:padding .25s var(--ease),background .25s var(--ease)}
+.acts a:hover{padding-left:12px;background:oklch(1 0 0/.08)}
+.acts b{color:#fff;font-size:1.08rem}.acts span{font-size:.9rem;text-align:right;color:oklch(0.92 0.02 281)}
+.contact{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;font-size:.95rem}
+.indigo h3{color:#fff;font-size:1.05rem;margin:0 0 8px}
+.contact a{text-decoration:underline;text-underline-offset:3px}
+.indigo :focus-visible,.field :focus-visible,#path :focus-visible{outline-color:#fff}
+
+/* footer */
+footer{background:var(--deep-2);color:oklch(0.88 0.02 281)}
+.fls,.market-note{color:oklch(0.82 0.02 281);max-width:none}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot-logo{width:165px;height:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:.92rem;max-width:none}
+.footer-links a:hover{text-decoration:underline}
+.sources-wrap{margin-top:34px;padding-top:24px;border-top:1px solid var(--line-d)}
+.sources-h{font-weight:700;color:#fff;margin-bottom:10px}
+.sources{padding-left:1.6em;font-size:.84rem;line-height:1.55;display:grid;gap:8px}
+.sources li{overflow-wrap:anywhere;scroll-margin-top:100px}
+.sources li:target{background:oklch(1 0 0/.12)}
+.sources a{text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:1120px) and (min-width:901px){.nav-links{gap:16px}.duo-head>div{columns:1}.people{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .hero-top,.duo-head,.split,.pipe-head,.tgt,.multi,.trio{grid-template-columns:minmax(0,1fr)}
+  .ol{-webkit-text-stroke-width:2.4px}
+  .indigo .half-in{height:auto}
+  .cta{justify-content:flex-start}
+  .duo-head>div{columns:1}
+  .duo-head{gap:16px}
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .proofs li{padding:14px 0;border-top:1px solid var(--line)}
+  .proofs b{flex:none;width:2.1ch;font-size:3.8rem}
+  .proofs span{max-width:none}
+  .half-in,.left .half-in,.rightt .half-in,.field .half-in,.indigo .half-in{width:auto;margin-inline:22px}
+  .half.photo{order:-1;min-height:0;height:min(72vw,420px)}
+  .right .ph,.leftp .ph{left:0;right:0}
+  .right .ph img,.leftp .ph img{clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%)}
+  .ph::before,.right .ph::before,.leftp .ph::before{left:0;right:0;top:40%;clip-path:none}
+  .photo figcaption{bottom:auto;top:0}
+  .journey{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .jl,.jl-a,.jl-b{position:static;margin:0 0 14px;text-align:center;font-size:.9rem;white-space:nowrap}
+  .journey ol{grid-column:1/-1;grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:16px 22px;justify-items:center}
+  .cell{width:min(100%,158px)}
+  .cell::after{left:50%;top:0;margin:0;width:3px;height:calc(100% + 18px)}
+  .cell small{position:relative;z-index:1;background:var(--tint);margin-top:6px;padding:2px 0}
+  .hot .hx{transform:none}.hot small{margin-top:6px}
+  .cogs{grid-template-columns:minmax(0,1fr);gap:20px}
+  .cogs-k{grid-column:1/-1}
+  .cogs-n{font-size:clamp(3rem,15vw,5rem)}
+  .cogs-n.ol{-webkit-text-stroke-width:2.8px}
+  .pipe-head{display:none}
+  .tgt{gap:18px}
+  .bars{background:none;gap:14px}
+  .bars li{flex-direction:column;align-items:flex-start;gap:5px}
+  .bar{min-width:136px}
+  .bars .lead-b+em{margin-left:0}
+  #experience .split .photo{height:min(84vw,460px)}
+  #experience .photo img{object-position:50% 8%}
+  .indigo .half-in{gap:22px}
+  .people{grid-template-columns:1fr 1fr;gap:26px 16px}
+  .news li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .news a,.contact a{display:inline-block;padding:6px 0}
+  .contact{grid-template-columns:minmax(0,1fr)}
+}
+/* mc:surface */
+/* TScan surface system, derived from the signature. The company's site trails its hexagons with fine horizontal
+   hatching; every stock here carries that hatch on one 13px rhythm, the same rhythm as the photo seams.
+   Polarity flips per stock: printed on aqua white, BLIND WHITE on lilac tint, negative on indigo and magenta.
+   Light stock: washes first (on top), ruling last (under). */
+.sec-white{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,oklch(0.955 0.020 281) 0,oklch(0.955 0.020 281 / 0) 190px),
+  linear-gradient(to right,#f8fdff00 0,#f8fdff 46%,#f8fdff 54%,#f8fdff00 100%),
+  repeating-linear-gradient(to bottom,oklch(0.379 0.126 281 / .055) 0 1px,transparent 1px 13px);
+  background-repeat:no-repeat,no-repeat,repeat}
+.hero.sec-white{background-image:
+  radial-gradient(60% 70% at 88% 0,oklch(0.93 0.045 350 / .55),transparent 70%),
+  linear-gradient(to right,#f8fdff00 0,#f8fdff 46%,#f8fdff 54%,#f8fdff00 100%),
+  repeating-linear-gradient(to bottom,oklch(0.379 0.126 281 / .055) 0 1px,transparent 1px 13px)}
+.sec-tint{background-color:var(--tint);background-image:
+  repeating-linear-gradient(to bottom,transparent 0 129px,oklch(1 0 0 / .85) 129px 130px),
+  repeating-linear-gradient(to bottom,oklch(1 0 0 / .5) 0 1px,transparent 1px 13px)}
+.sec-dark,.indigo{background-color:var(--deep);background-image:
+  radial-gradient(90% 60% at 100% 0,oklch(0.30 0.11 300 / .8),transparent 72%),
+  repeating-linear-gradient(to bottom,oklch(1 0 0 / .045) 0 1px,transparent 1px 13px)}
+.field{background-image:
+  radial-gradient(90% 80% at 100% 100%,oklch(0.36 0.16 340 / .85),transparent 72%),
+  repeating-linear-gradient(to bottom,oklch(1 0 0 / .055) 0 1px,transparent 1px 13px)}
+.table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,.indigo,.field{background-image:none}
+  .indigo,.field,.sec-dark{background-color:#fff!important;color:#000!important}.indigo *,.field *,.sec-dark *{color:#000!important}.ol{color:#000!important}}
+@media (forced-colors:active){.ol{color:CanvasText;-webkit-text-stroke:0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with TScan Therapeutics, Inc. Official investor relations: <a href="https://ir.tscan.com/" target="_blank" rel="noopener">ir.tscan.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="TScan Therapeutics" width="219" height="64"></span><span class="nav-tick">Nasdaq: TCRX</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#approach">In vivo</a></li>
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#path">FDA path</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#experience">Clinical data</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001783328&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://ir.tscan.com/static-files/1d066354-1ed3-4f4f-b97b-28806d9da9f5?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero sec-white" aria-labelledby="hero-h">
+  <div class="wrap hero-top">
+    <h1 id="hero-h"><span class="ol"><i>In vivo</i>-engineered</span> <span class="so">TCR-T for solid tumors</span></h1>
+    <p class="lead">TScan Therapeutics is a clinical-stage biotechnology company developing T cell therapies that are engineered inside the patient. Its first two candidates, aimed at the cancer antigens PRAME and MAGE-A4, are in IND-enabling studies, with first dosing planned for Q4 2027.<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></p>
+    <p class="cta"><a class="btn btn-primary" href="https://ir.tscan.com/static-files/1d066354-1ed3-4f4f-b97b-28806d9da9f5?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a><a class="btn btn-ghost" href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-reports-third-quarter-2026-financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a></p>
+  </div>
+  <figure class="still">
+    <div class="hexband">
+      <img src="img/film-still.webp" width="1452" height="817" alt="Two white engineered T cells, one studded green and one blue, approaching a mass of purple and gold tumor cells" fetchpriority="high">
+      <svg id="hero-motif" viewBox="0 0 1452 817" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g class="motif-a" fill="none" stroke="#fff" stroke-width="3"><path d="M772 322 707.500 433.700H578.500L514 322 578.500 210.300H707.500Z"/></g>
+        <g class="motif-b" fill="none" stroke="#ff8cc6" stroke-width="3.500"><path d="M1309 410 1226 553.800H1060L977 410 1060 266.200H1226Z"/></g>
+      </svg>
+    </div>
+    <figcaption class="wrap">Still from TScan&rsquo;s solid tumor program animation, tscan.com</figcaption>
+  </figure>
+  <ul class="wrap proofs">
+    <li><b>11</b><span>TCR-T candidates discovered and cleared through INDs in five years<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></span></li>
+    <li><b>72</b><span>patients treated in three years, 53 with blood cancers and 19 with solid tumors<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+    <li><b>2</b><span>IND applications planned for Q3 2027, after FDA feedback announced November 30, 2026<sup class="fn"><a href="#fn-2">2</a></sup></span></li>
+  </ul>
+</section>
+
+<section id="approach" class="sec-tint" aria-labelledby="approach-h">
+  <div class="wrap">
+    <div class="duo-head">
+      <h2 id="approach-h">Five steps become one infusion</h2>
+      <div>
+        <p>Standard <i>ex vivo</i> TCR-T collects a patient&rsquo;s own T cells, engineers them at a central site over three to four weeks, and returns them after chemotherapy. About 30 to 50% of patients who undergo apheresis never reach infusion.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+        <p><i>In vivo</i> TCR-T does the engineering in the body. The product is made in batches, kept off the shelf and dosed on demand.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </div>
+    </div>
+    <div class="journey data-viz">
+      <p class="jl jl-a">Standard <i>ex vivo</i> TCR-T</p>
+      <p class="jl jl-b"><i>In vivo</i> TCR-T</p>
+      <ol>
+        <li><div class="cell old"><span class="hx">Screening, HLA typing</span></div><div class="cell new keep"><span class="hx">Screening, HLA typing</span></div></li>
+        <li><div class="cell old"><span class="hx">Leuka&shy;pheresis</span><small>Multi-hour session</small></div><div class="cell gone"><span class="hx">No leuka&shy;pheresis</span></div></li>
+        <li><div class="cell old"><span class="hx">Central manu&shy;facturing</span><small>3 to 4 weeks</small></div><div class="cell gone"><span class="hx">No patient-specific manu&shy;facturing</span></div></li>
+        <li><div class="cell old"><span class="hx">Bridging therapy</span><small>Chemo or steroids</small></div><div class="cell gone"><span class="hx" aria-hidden="true"></span></div></li>
+        <li><div class="cell old"><span class="hx">Lympho&shy;depletion</span><small>4 days of chemo</small></div><div class="cell gone"><span class="hx">No lympho&shy;depletion</span></div></li>
+        <li><div class="cell old"><span class="hx">Infusion of TCR-T cells</span><small>Inpatient procedure</small></div><div class="cell new hot"><span class="hx">One off-the-shelf infusion</span><small>Potential outpatient procedure</small></div></li>
+        <li><div class="cell old"><span class="hx">Moni&shy;toring</span></div><div class="cell new keep"><span class="hx">Moni&shy;toring</span></div></li>
+      </ol>
+    </div>
+    <div class="cogs">
+      <p class="cogs-k">Cost of goods per patient, as shown in TScan&rsquo;s November 2026 presentation<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p class="cogs-n ol"><span>~$270,000</span><small><i>ex vivo</i></small></p>
+      <p class="cogs-n"><span>&lt;$40,000</span><small><i>in vivo</i></small></p>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="split sec-white" aria-labelledby="platform-h">
+  <div class="half txt left">
+    <div class="half-in">
+      <h2 id="platform-h">A lentivirus built to enter only T cells</h2>
+      <p>TScan&rsquo;s third-generation vector has two proprietary parts. Dual targeting antibodies steer it to cytotoxic and helper T cells and activate them. A non-targeting fusogen lets it enter T cells exclusively.<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></p>
+      <p>It delivers the T cell receptor together with the CD8 co-receptor, which engages helper T cells for a more complete immune response.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <h3>In preclinical models</h3>
+      <ul class="ruled">
+        <li><b>Stronger than <i>ex vivo</i> cells.</b> Significantly better anti-tumor activity than the <i>ex vivo</i>-manufactured product in a humanized mouse model of non-small cell lung cancer, with a clear dose response.</li>
+        <li><b>Cells that multiply.</b> <i>In vivo</i>-engineered TCR-T cells expanded substantially in humanized mice, unlike <i>ex vivo</i>-manufactured cells.</li>
+        <li><b>Two antibodies over one.</b> Superior transduction of resting T cells <i>in vitro</i> and better anti-tumor activity in mice than CD3 targeting alone, with no evidence of weight loss or excessive cytokine release.<sup class="fn"><a href="#fn-2">2</a></sup></li>
+      </ul>
+    </div>
+  </div>
+  <figure class="half photo right"><div class="ph"><img src="img/lab-plates.webp" width="1089" height="817" loading="lazy" alt="Gloved hands sliding a 96-well plate of pink media under an automated pipettor carrying a TScan property tag"></div><figcaption>TScan laboratory, tscan.com</figcaption></figure>
+</section>
+
+<section id="path" class="split sec-dark" aria-labelledby="path-h">
+  <figure class="half photo leftp"><div class="ph"><img src="img/lab-computer.webp" width="1226" height="817" loading="lazy" alt="TScan scientist in a white coat and blue gloves reviewing a results table on a lab monitor"></div><figcaption>TScan laboratory, tscan.com</figcaption></figure>
+  <div class="half txt rightt">
+    <div class="half-in">
+      <h2 id="path-h">FDA feedback sets the route to the clinic</h2>
+      <p>On November 30, 2026, TScan announced a positive outcome from its pre-IND meeting with the FDA. The feedback brought alignment on non-clinical study designs, manufacturing criteria and Phase 1 design for the PRAME-directed TCR-T, and TScan now plans to advance its PRAME and MAGE-A4 candidates simultaneously.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <ol class="miles">
+        <li class="done"><b>Nov 2026</b><span>Preclinical data and FDA feedback shared, ahead of the Q1 2027 plan<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>Q3 2027</b><span>File two INDs, one for PRAME and one for MAGE&#8209;A4</span></li>
+        <li><b>Q4 2027</b><span>Dose the first patient in Phase 1</span></li>
+        <li><b>2028</b><span>Present initial Phase 1 data</span></li>
+      </ol>
+      <blockquote><p>&ldquo;We believe we now have the scientific validation and regulatory guidance needed to rapidly advance our solid tumor pipeline and are actively working to ensure we meet our new milestones.&rdquo;</p><p class="qby">Gavin MacBeath, Ph.D., Chief Executive Officer<sup class="fn"><a href="#fn-2">2</a></sup></p></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-white" aria-labelledby="pipeline-h">
+  <div class="wrap">
+    <div class="duo-head">
+      <h2 id="pipeline-h">Two targets, five <i>in vivo</i> candidates</h2>
+      <div>
+        <p>Solid tumors are expected to cause 550,000 deaths in the U.S. in 2026. PRAME and MAGE-A4 are cancer-specific antigens found inside the cells of many of them.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+        <p>TScan starts with patients of tissue type HLA-A*02:01, which addresses 42% of the U.S. Adding three more HLA types would raise that to 82%.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </div>
+    </div>
+    <div class="pipe data-viz">
+      <div class="pipe-head" aria-hidden="true"><span></span><span class="stages"><span>Discovery</span><span>IND-enabling</span><span>Phase 1</span></span></div>
+      <div class="tgt">
+        <div class="tgt-k">
+          <h3>PRAME</h3>
+          <p>Tumors at or above TScan&rsquo;s expression cutoff<sup class="fn"><a href="#fn-1">1</a></sup></p>
+          <ul><li><b>94%</b> uterine</li><li><b>86%</b> melanoma</li><li><b>73%</b> ovarian</li></ul>
+        </div>
+        <ul class="bars">
+          <li><span class="bar lead-b" style="--w:46.5%">TSC-303-A02</span><em>Phase 1 initiation expected Q4 2027</em></li>
+          <li><span class="bar" style="--w:34%">TSC-303-A24</span><em class="d">Discovery</em></li>
+        </ul>
+      </div>
+      <div class="tgt">
+        <div class="tgt-k">
+          <h3>MAGE-A4</h3>
+          <p>Tumors at or above TScan&rsquo;s expression cutoff<sup class="fn"><a href="#fn-1">1</a></sup></p>
+          <ul><li><b>61%</b> squamous lung</li><li><b>42%</b> head and neck</li></ul>
+        </div>
+        <ul class="bars">
+          <li><span class="bar lead-b" style="--w:46.5%">TSC-302-A02</span><em>Phase 1 initiation expected Q4 2027</em></li>
+          <li><span class="bar" style="--w:20%">TSC-302-A24</span><em class="d">Discovery</em></li>
+          <li><span class="bar" style="--w:20%">TSC-302-A03</span><em class="d">Discovery</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="multi">
+      <h3>Then both targets in one patient</h3>
+      <p>Many solid tumors are mixed: not every cell carries the same antigen. TScan plans to begin with single candidates and later combine PRAME and MAGE-A4 as a multiplexed, off-the-shelf therapy. In squamous non-small cell lung cancer, 38% of tumors are at or above the cutoff for both.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="sec-tint exp" aria-labelledby="experience-h">
+  <div class="split">
+    <figure class="half photo leftp"><div class="ph"><img src="img/lab-cryo.webp" width="706" height="817" loading="lazy" alt="TScan technician in a face shield and cryogenic gloves opening a vapor-filled liquid nitrogen tank"></div><figcaption>Cell storage at TScan, tscan.com</figcaption></figure>
+    <div class="half field">
+      <div class="half-in">
+        <h2 id="experience-h">Clinical experience behind the program</h2>
+        <p class="huge"><span>14 of 14</span></p>
+        <p>patients in Cohort C of the Phase 1 ALLOHA trial of TSC-101 had complete donor chimerism at their last assessment, meaning their blood cells came from the transplant donor. Two had relapsed and reached it after further intervention. Data cut October 30, 2026; presented at ASH in December.<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap trio">
+    <div>
+      <h3>Blood cancers: TSC-101</h3>
+      <p>Among patients with residual disease before transplant, 9 of 12 (75%) were alive and relapse-free at six months, compared with 5 of 10 (50%) in the control arm. Cytokine release syndrome was grade 1 to 2 and seen in 2 of 14 patients; none developed ICANS.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <p>The program is on hold while TScan explores strategic partnerships.<sup class="fn"><a href="#fn-3">3</a></sup> Patients continue to be followed, with updated data planned for the first half of 2027.<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></p>
+    </div>
+    <div>
+      <h3>Solid tumors: PLEXI-T</h3>
+      <p>TScan&rsquo;s <i>in vivo</i> candidates rebuild the two most active TCRs from this <i>ex vivo</i> Phase 1 study.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></p>
+      <p>Six patients received at least 6 billion cells of a single TCR-T over two infusions. One, treated with the PRAME TCR, had a confirmed partial response; three had stable disease and two had progressive disease. No dose-limiting toxicities were observed at dose level 3 or higher.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></p>
+    </div>
+    <div>
+      <h3>Discovery engine</h3>
+      <p>TScan has discovered and validated 25 novel targets, 15 in cancer and 10 in autoimmune disease, and developed TCR-Ts for four HLA types.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p>In autoimmunity, the work identified targets of disease-causing T cells in HLA-B*27-associated disorders, including ankylosing spondylitis. TScan is evaluating partnerships for this program.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="leadership" class="sec-white" aria-labelledby="leadership-h">
+  <div class="wrap">
+    <div class="duo-head">
+      <h2 id="leadership-h">The team taking it to the clinic</h2>
+      <div>
+        <p>Gavin MacBeath joined in December 2018, the year TScan was founded, and became chief executive in May 2023 after serving as Chief Scientific and Operating Officer. MacBeath earlier co-founded Merrimack Pharmaceuticals.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup></p>
+        <p>The board is chaired by Stephen Biggar, M.D., Ph.D., a partner at Baker Bros. Advisors, and includes Katina Dorton, Barbara Klencke, M.D., and R. Keith Woods, Chief Operating Officer of Scholar Rock.<sup class="fn"><a href="#fn-8">8</a></sup></p>
+      </div>
+    </div>
+    <ul class="people">
+      <li><img src="img/macbeath.webp" width="376" height="400" loading="lazy" alt="Gavin MacBeath"><b>Gavin MacBeath, Ph.D.</b><span>Chief Executive Officer</span></li>
+      <li><img src="img/zdraveski.webp" width="376" height="400" loading="lazy" alt="Zoran Zdraveski"><b>Zoran Zdraveski, J.D., Ph.D.</b><span>Chief Legal and Strategy Officer and Secretary</span></li>
+      <li><img src="img/murray.webp" width="376" height="400" loading="lazy" alt="Jim Murray"><b>Jim Murray</b><span>Chief Development Operations Officer</span></li>
+      <li><img src="img/hargraves.webp" width="376" height="400" loading="lazy" alt="Ann Hargraves"><b>Ann Hargraves</b><span>Chief Human Resources Officer</span></li>
+      <li><img src="img/chattopadhyay.webp" width="376" height="400" loading="lazy" alt="Shrikanta Chattopadhyay"><b>Shrikanta Chattopadhyay, M.D.</b><span>SVP, Head of Translational Medicine</span></li>
+      <li><img src="img/gurer.webp" width="376" height="400" loading="lazy" alt="Cagan Gurer"><b>Cagan Gurer, Ph.D.</b><span>SVP, Discovery</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="investors" class="split inv sec-tint" aria-labelledby="investors-h">
+  <div class="half txt left">
+    <div class="half-in">
+      <h2 id="investors-h">News and results</h2>
+      <ul class="news">
+        <li><time datetime="2026-12-14">Dec 14, 2026</time><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-announces-updated-data-cohort-c-allohatm?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Updated Data from Cohort C of the ALLOHA Phase 1 Heme Trial at the 68th ASH Annual Meeting</a></li>
+        <li><time datetime="2026-11-30">Nov 30, 2026</time><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-announces-positive-pre-ind-meeting-fda-and?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Positive Pre-IND Meeting with FDA and Preclinical Data from <i>in vivo</i> TCR-T Program for Solid Tumors</a></li>
+        <li><time datetime="2026-11-12">Nov 12, 2026</time><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-reports-third-quarter-2026-financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Third Quarter 2026 Financial Results and Corporate Update</a></li>
+        <li><time datetime="2026-09-02">Sep 2, 2026</time><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-announces-strategic-reorganization-focus-vivo?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Strategic Reorganization to Focus on <i>in vivo</i> Cell Therapy for Solid Tumors</a></li>
+      </ul>
+      <dl class="nums">
+        <div><dt>Cash and cash equivalents, Sep&nbsp;30,&nbsp;2026</dt><dd>$73.0M</dd></div>
+        <div><dt>Net loss, Q3 2026 (Q3 2025: $35.7M)</dt><dd>$33.1M</dd></div>
+        <div><dt>Common shares outstanding, Sep&nbsp;30,&nbsp;2026</dt><dd>67.8M</dd></div>
+        <div><dt>Pre-funded warrants outstanding, Sep&nbsp;30,&nbsp;2026</dt><dd>62.2M</dd></div>
+      </dl>
+      <p class="fine">Cash excludes $5.0M of restricted cash. Full statements, with liquidity and capital requirements, are in the Form 10-Q.<sup class="fn"><a href="#fn-5">5</a></sup></p>
+    </div>
+  </div>
+  <div class="half indigo">
+    <div class="half-in">
+      <p class="tick">Follow TCRX on Nasdaq</p>
+      <ul class="acts">
+        <li><a href="https://ir.tscan.com/static-files/1d066354-1ed3-4f4f-b97b-28806d9da9f5?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>View Investor Presentation</b><span>December 2026, PDF</span></a></li>
+        <li><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-reports-third-quarter-2026-financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>Explore Quarterly Results</b><span>Third quarter 2026</span></a></li>
+        <li><a href="https://ir.tscan.com/shareholder-resources/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>Sign up for investor alerts</b><span>News, SEC filings and events by email</span></a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001783328&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener"><b>Read the SEC filings</b><span>All filings on EDGAR</span></a></li>
+      </ul>
+      <div class="contact">
+        <div><h3>Investor contact</h3><p>Caileigh Dougherty<br>AVP, Head of Corporate Communications &amp; Investor Relations</p><p><a href="mailto:cdougherty@tscan.com">cdougherty@tscan.com</a><br><a href="tel:+18573999890">857-399-9890</a></p></div>
+        <div><h3>Headquarters</h3><p>830 Winter Street<br>Waltham, MA 02451</p><p>Transfer agent: Computershare</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <img class="foot-logo" src="img/logo-white.svg" alt="TScan Therapeutics" width="165" height="48">
+  <p class="footer-links"><a href="https://ir.tscan.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001783328&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://ir.tscan.com/news-events/events-and-presentations?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Events and presentations</a><a href="https://www.tscan.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=tscan-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">tscan.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1783328/000119312526480835/tcrx-ex99_2.htm" target="_blank" rel="noopener">TScan company presentation, November 2026</a>, Exhibit 99.2 to the Form 8-K filed Nov 30, 2026: patient journey and cost of goods (slide 4), INDs, patients treated and targets (5), pipeline (6), U.S. deaths (7), CD8 (11), antigen prevalence (18), HLA coverage (19), milestones (21)</li>
+  <li id="fn-2"><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-announces-positive-pre-ind-meeting-fda-and" target="_blank" rel="noopener">&ldquo;TScan Therapeutics Announces Positive Pre-IND Meeting with FDA and Discloses Preclinical Data from in vivo TCR-T Program for Solid Tumors&rdquo;</a>, press release, Nov 30, 2026</li>
+  <li id="fn-3"><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-announces-updated-data-cohort-c-allohatm" target="_blank" rel="noopener">&ldquo;TScan Therapeutics Announces Updated Data from Cohort C of the ALLOHA&#8482; Phase 1 Heme Trial at the 68th American Society of Hematology Annual Meeting and Exposition&rdquo;</a>, press release, Dec 14, 2026</li>
+  <li id="fn-4"><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-reports-third-quarter-2026-financial-results" target="_blank" rel="noopener">&ldquo;TScan Therapeutics Reports Third Quarter 2026 Financial Results and Provides Corporate Update&rdquo;</a>, press release, Nov 12, 2026</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1783328/000119312526456919/0001193125-26-456919-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 12, 2026: cash, net loss, shares and pre-funded warrants outstanding, solid tumor program</li>
+  <li id="fn-6"><a href="https://ir.tscan.com/news-releases/news-release-details/tscan-therapeutics-announces-strategic-reorganization-focus-vivo" target="_blank" rel="noopener">&ldquo;TScan Therapeutics Announces Strategic Reorganization to Focus on in vivo Cell Therapy for Solid Tumors&rdquo;</a>, press release, Sep 2, 2026</li>
+  <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/1783328/000119312526089884/0001193125-26-089884-index.htm" target="_blank" rel="noopener">Form 10-K for the year ended December 31, 2025</a>, filed Mar 4, 2026: PLEXI-T results</li>
+  <li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/1783328/000119312526160304/d26976ddef14a.htm" target="_blank" rel="noopener">Definitive proxy statement</a>, filed Apr 17, 2026: director biographies. Founding year, current leadership and board as listed on <a href="https://www.tscan.com/about/leadership/" target="_blank" rel="noopener">tscan.com</a> and <a href="https://ir.tscan.com/corporate-governance/committee-composition" target="_blank" rel="noopener">ir.tscan.com</a>, Dec 16, 2026</li>
+  <li id="fn-9"><a href="https://www.tscan.com/science/" target="_blank" rel="noopener">TScan science page</a>, tscan.com, Dec 16, 2026</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official TScan Therapeutics investor relations website. It is not affiliated with, endorsed by, or maintained by TScan Therapeutics, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://ir.tscan.com/">ir.tscan.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 says there is substantial doubt; continued listing on The Nasdaq Global Market, including the minimum bid price notice received in August 2026 and the reverse stock split stockholders approved in November 2026; debt service under its loan agreement; the timing and outcome of IND-enabling studies, IND applications and FDA review; whether results in mice or early clinical trials will be confirmed in later trials; the timing of first dosing and of initial Phase 1 data; the company's ability to find partners for its hematologic malignancies and autoimmunity programs; reliance on third parties, including manufacturers; the effects of its 2026 reorganization and workforce reduction; retention of key personnel; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from TScan's Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its November 2026 company presentation and press releases through December 14, 2026, the latest available when this page was built. All TScan product candidates are investigational and none has been approved for sale.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
